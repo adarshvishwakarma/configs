@@ -1,0 +1,13 @@
+server:
+  port: 8080
+spring:
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true # Enable discovery
+      routes:
+        - id: expense-service-route
+          uri: lb://expense-service 
+          predicates:
+            - Path=/api/v1/expenses/**
